@@ -1,11 +1,13 @@
 """posts/queue の先頭の投稿を Instagram に公開し、posts/published へ移す。
 
 必要な環境変数（GitHub Actions の Secrets / 自動で入るもの）:
-    IG_TOKEN            Instagram のアクセストークン（Instagramログイン方式・長期トークン）
+    IG_TOKEN            Instagram のアクセストークン（Metaの統合ログインで発行・期限なし）
     GITHUB_REPOSITORY   owner/repo（Actions が自動で入れる）
     GITHUB_REF_NAME     ブランチ名（Actions が自動で入れる）
 任意:
-    IG_API_VERSION      例 "v24.0"。空なら graph.instagram.com の既定バージョン
+    IG_USER_ID          InstagramアカウントのID（既定: jsupport_jsdf の 17841480913144925）
+    IG_API_HOST         既定 https://graph.facebook.com
+    IG_API_VERSION      既定 "v24.0"
     DRY_RUN=1           Instagram には送らず、何を投稿するかだけ表示
 """
 import datetime as dt
@@ -19,8 +21,11 @@ import urllib.parse
 import urllib.request
 
 JST = dt.timezone(dt.timedelta(hours=9))
-VER = os.environ.get("IG_API_VERSION", "").strip()
-BASE = "https://graph.instagram.com" + (f"/{VER}" if VER else "")
+VER = os.environ.get("IG_API_VERSION", "v24.0").strip()
+# Metaの統合ログインで発行したシステムユーザートークン（EAA…、期限なし）は graph.facebook.com を使う
+HOST = os.environ.get("IG_API_HOST", "https://graph.facebook.com").rstrip("/")
+BASE = HOST + (f"/{VER}" if VER else "")
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841480913144925")
 
 
 def api(method, path, params):
@@ -88,10 +93,13 @@ def main():
     if os.environ.get("DRY_RUN") == "1":
         print("\n".join(urls))
         print(caption)
+        if os.environ.get("IG_TOKEN"):
+            me = api("GET", IG_USER_ID, {"fields": "username"})
+            print(f"接続OK: @{me.get('username')}")
         return
 
-    me = api("GET", "me", {"fields": "user_id,username"})
-    ig_id = me["user_id"]
+    ig_id = IG_USER_ID
+    me = api("GET", ig_id, {"fields": "username"})
     print(f"アカウント: @{me.get('username')}")
 
     if len(urls) == 1:

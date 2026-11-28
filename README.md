@@ -25,9 +25,8 @@
 | 名前 | 中身 |
 | --- | --- |
 | `IG_TOKEN` | 1でコピーしたトークン |
-| `GH_PAT` | GitHub の Fine-grained トークン（このリポジトリだけ・Secrets を Read and write） |
 
-`GH_PAT` は、60日で切れる Instagram のトークンを毎週自動で延長するために使います。
+トークンはMetaの統合ログインで発行したシステムユーザートークンなので、期限切れになりません。
 
 ### 3. 動作確認
 「Actions」→「Instagram 自動投稿」→「Run workflow」で `dry_run` を `1` にして実行。
