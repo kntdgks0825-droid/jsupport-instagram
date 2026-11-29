@@ -33,4 +33,4 @@
 エラーが出なければ、本番は毎日21時に勝手に動きます。
 
 ## 新しい投稿を足すとき
-`posts/queue` に `004_xxx/post.json` を作って `python3 scripts/render.py posts/queue/004_xxx` を実行し、コミットするだけです。
+`posts/queue` に `004_xxx/post.json` を作って `python3 scripts/render.py posts/queue/004_xxx` を実行し、コミットするだけです（デザインは「野帳メモ風」。画像作成には playwright と Chrome が必要。表紙の決めの一文を `==…==` で囲むと蛍光ペンが引かれます。1投稿1か所まで）。
