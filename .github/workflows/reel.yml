@@ -1,0 +1,43 @@
+name: 哀愁リール 自動投稿
+
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 毎日 22:30（日本時間）。数分〜数十分遅れることがあります
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 にすると投稿せず確認だけ"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: リールを投稿する
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          QUEUE: posts/reels_queue
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python3 scripts/publish.py
+
+      - name: 投稿済みに移す
+        if: ${{ github.event.inputs.dry_run != '1' }}
+        run: |
+          git config user.name "jsupport-bot"
+          git config user.email "jsupport-bot@users.noreply.github.com"
+          git pull --rebase --autostash || true
+          git add -A posts
+          git diff --cached --quiet || (git commit -m "リール投稿済み: $(date +%F)" && git push)

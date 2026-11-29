@@ -9,6 +9,8 @@
     IG_API_HOST         既定 https://graph.facebook.com
     IG_API_VERSION      既定 "v24.0"
     DRY_RUN=1           Instagram には送らず、何を投稿するかだけ表示
+    QUEUE               既定 posts/queue（哀愁リールは posts/reels_queue）
+投稿フォルダに reel.mp4 があればリール（動画）として投稿する。
 """
 import datetime as dt
 import glob
@@ -46,8 +48,8 @@ def api(method, path, params):
         raise SystemExit(f"Instagram API エラー {e.code} ({path}): {body}")
 
 
-def wait_ready(container_id, label):
-    for _ in range(30):
+def wait_ready(container_id, label, tries=30):
+    for _ in range(tries):
         st = api("GET", container_id, {"fields": "status_code,status"})
         code = st.get("status_code")
         if code == "FINISHED":
@@ -59,7 +61,8 @@ def wait_ready(container_id, label):
 
 
 def next_post(today):
-    for d in sorted(glob.glob("posts/queue/*/")):
+    queue = os.environ.get("QUEUE", "posts/queue").rstrip("/")
+    for d in sorted(glob.glob(f"{queue}/*/")):
         spec_path = os.path.join(d, "post.json")
         if not os.path.exists(spec_path):
             continue
@@ -81,7 +84,8 @@ def main():
         print(f"{today} に投稿できるものはありません。")
         return
 
-    images = sorted(glob.glob(os.path.join(post_dir, "*.jpg")))
+    reel = os.path.join(post_dir, "reel.mp4")
+    images = [reel] if os.path.exists(reel) else sorted(glob.glob(os.path.join(post_dir, "*.jpg")))
     if not images:
         raise SystemExit(f"画像がありません: {post_dir}（render.py を実行してください）")
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -102,7 +106,17 @@ def main():
     me = api("GET", ig_id, {"fields": "username"})
     print(f"アカウント: @{me.get('username')}")
 
-    if len(urls) == 1:
+    if os.path.exists(reel):
+        c = api("POST", f"{ig_id}/media", {
+            "media_type": "REELS",
+            "video_url": urls[0],
+            "caption": caption,
+            "share_to_feed": "true",
+            "thumb_offset": "500",
+        })
+        creation = c["id"]
+        wait_ready(creation, "リール動画", tries=60)
+    elif len(urls) == 1:
         c = api("POST", f"{ig_id}/media", {"image_url": urls[0], "caption": caption})
         creation = c["id"]
     else:
@@ -126,8 +140,9 @@ def main():
     spec["media_id"] = media_id
     with open(os.path.join(post_dir, "post.json"), "w", encoding="utf-8") as fp:
         json.dump(spec, fp, ensure_ascii=False, indent=2)
-    os.makedirs("posts/published", exist_ok=True)
-    shutil.move(post_dir, os.path.join("posts/published", os.path.basename(post_dir)))
+    done_dir = "posts/published_reels" if os.path.exists(reel) else "posts/published"
+    os.makedirs(done_dir, exist_ok=True)
+    shutil.move(post_dir, os.path.join(done_dir, os.path.basename(post_dir)))
 
 
 if __name__ == "__main__":

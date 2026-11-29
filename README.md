@@ -34,3 +34,9 @@
 
 ## 新しい投稿を足すとき
 `posts/queue` に `004_xxx/post.json` を作って `python3 scripts/render.py posts/queue/004_xxx` を実行し、コミットするだけです（デザインは「野帳メモ風」。画像作成には playwright と Chrome が必要。表紙の決めの一文を `==…==` で囲むと蛍光ペンが引かれます。1投稿1か所まで）。
+
+## 哀愁リール（毎日22:30）
+- `posts/reels_queue/<番号_名前>/post.json`（`"type": "aishu"`）を作り、`python3 scripts/render_aishu.py posts/reels_queue/<フォルダ>` で 9:16 の画像9枚と BGM入りの `reel.mp4` ができる。
+- `.github/workflows/reel.yml` が毎日22:30に `reel.mp4` をリールとして投稿し、`posts/published_reels` に移す。
+- 背景は `assets/aishu/*.jpg`（人なし・夜の家）。BGMは `assets/bgm/`（既定は自作の `aishu_piano.m4a`。`scripts/make_bgm.py` で作成）。商用利用OKの曲に差し替えるときはファイルを置いて post.json の `"bgm"` に名前を書く。
+- 文言は「本人の話ストック」にある中村さんの話だけで作る。
