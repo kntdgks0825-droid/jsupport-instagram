@@ -19,12 +19,24 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    env:
+      HAS_BUFFER: ${{ secrets.BUFFER_TOKEN != '' && 'yes' || 'no' }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: TikTok にも投稿する（Buffer 経由）
+        continue-on-error: true
+        if: ${{ env.HAS_BUFFER == 'yes' }}
+        env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+          TIKTOK_SINCE: ${{ vars.TIKTOK_SINCE }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python3 scripts/publish_tiktok.py
 
       - name: リールを投稿する
         env:
@@ -34,10 +46,10 @@ jobs:
         run: python3 scripts/publish.py
 
       - name: 投稿済みに移す
-        if: ${{ github.event.inputs.dry_run != '1' }}
+        if: ${{ always() && github.event.inputs.dry_run != '1' }}
         run: |
           git config user.name "jsupport-bot"
           git config user.email "jsupport-bot@users.noreply.github.com"
           git pull --rebase --autostash || true
           git add -A posts
-          git diff --cached --quiet || (git commit -m "リール投稿済み: $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "リール投稿済み(IG/TikTok): $(date +%F)" && git push)
