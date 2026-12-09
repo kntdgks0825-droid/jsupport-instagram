@@ -1,4 +1,17 @@
-# Jサポート Instagram 自動投稿
+# Jサポート Instagram＋TikTok 自動投稿
+
+**1つのキューから Instagram と TikTok の両方に出します。**
+
+| 種類 | キュー | 時刻 | Instagram | TikTok（Buffer経由） |
+| --- | --- | --- | --- | --- |
+| カルーセル | `posts/queue` | 毎日21:00 | カルーセル | 写真投稿（`tiktok/*.jpg` 9:16。なければInstagram用の画像） |
+| 哀愁リール | `posts/reels_queue` | 毎日22:30 | リール | 動画 |
+
+- TikTok は Instagram より先に出し、成功すると post.json に `"tiktok": {...}` が入る（二重投稿しない）。TikTok が失敗しても Instagram は止まらない。
+- TikTok 用のキャプションは post.json の `"tiktok_caption"`（なければ `"caption"`）。
+- 必要な Secrets：`IG_TOKEN`、`BUFFER_TOKEN`（Buffer の API キー。期限があるので切れたら作り直す）。
+- 任意の Variables：`TIKTOK_SINCE`（この日付以降の publish_on だけ TikTok に出す。既定 2026-12-10）。
+
 
 毎日21時（日本時間）に、`posts/queue` の先頭の投稿を Instagram に自動で出します。
 

@@ -1,4 +1,4 @@
-name: 哀愁リール 自動投稿
+name: 哀愁リール 自動投稿（Instagram＋TikTok）
 
 on:
   schedule:
@@ -35,6 +35,7 @@ jobs:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
           BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
           TIKTOK_SINCE: ${{ vars.TIKTOK_SINCE }}
+          QUEUE: posts/reels_queue
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
         run: python3 scripts/publish_tiktok.py
 

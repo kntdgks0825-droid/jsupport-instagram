@@ -1,8 +1,11 @@
-"""哀愁リール（reel.mp4）を Buffer 経由で TikTok に投稿する。
+"""Instagram と同じキューの投稿を、Buffer 経由で TikTok にも出す。
 
-Instagram と同じ posts/reels_queue（と投稿済みの posts/published_reels）から、
-まだ TikTok に出していないリールを1本選び、Buffer にアップロードして即時投稿する。
-投稿したら post.json に "tiktok": {...} を書き込む（次回からスキップ）。
+- 哀愁リール（QUEUE=posts/reels_queue）: reel.mp4 を動画として投稿
+- カルーセル（QUEUE=posts/queue）: 写真投稿（スワイプできる画像）として投稿
+    tiktok/*.jpg（9:16）があればそれを、なければ Instagram 用の *.jpg を使う（最大10枚）
+    キャプションは post.json の "tiktok_caption"、なければ "caption"
+キューと、その投稿済みフォルダから、まだ TikTok に出していないものを1本選んで即時投稿し、
+post.json に "tiktok": {...} を書き込む（次回からスキップ）。
 
 必要な環境変数:
     BUFFER_TOKEN        Buffer の API キー（publish.buffer.com/settings/api で発行）
@@ -25,7 +28,8 @@ import urllib.request
 JST = dt.timezone(dt.timedelta(hours=9))
 API = "https://api.buffer.com"
 UPLOAD_URL = "https://uploads.buffer.com/uploads/url"
-FOLDERS = ["posts/reels_queue", "posts/published_reels"]
+QUEUE = os.environ.get("QUEUE", "posts/reels_queue").rstrip("/")
+FOLDERS = [QUEUE, {"posts/reels_queue": "posts/published_reels", "posts/queue": "posts/published"}.get(QUEUE, QUEUE)]
 
 
 def _post_json(url, payload, extra_headers=None):
@@ -71,7 +75,7 @@ def next_reel(today, since):
     for folder in FOLDERS:
         for d in glob.glob(f"{folder}/*/"):
             spec_path = os.path.join(d, "post.json")
-            if not (os.path.exists(spec_path) and os.path.exists(os.path.join(d, "reel.mp4"))):
+            if not (os.path.exists(spec_path) and media_files(d)):
                 continue
             with open(spec_path, encoding="utf-8") as fp:
                 spec = json.load(fp)
@@ -88,10 +92,19 @@ def next_reel(today, since):
     return d, spec
 
 
-def upload_video(org_id, video_url, name):
+def media_files(d):
+    """(種類, ファイルの相対パス一覧) を返す。なければ空リスト。"""
+    reel = os.path.join(d, "reel.mp4")
+    if os.path.exists(reel):
+        return [reel]
+    imgs = sorted(glob.glob(os.path.join(d, "tiktok", "*.jpg"))) or sorted(glob.glob(os.path.join(d, "*.jpg")))
+    return imgs[:10] if len(imgs) >= 2 else []
+
+
+def upload(org_id, file_url, name):
     status, asset = _post_json(
         UPLOAD_URL,
-        {"url": video_url, "metadata": {"name": name, "organizationId": org_id}},
+        {"url": file_url, "metadata": {"name": name, "organizationId": org_id}},
         {"Prefer": "wait=60"},
     )
     asset_id = asset.get("id")
@@ -101,7 +114,7 @@ def upload_video(org_id, video_url, name):
         if st == "ready":
             return asset_id
         if st == "failed":
-            raise SystemExit(f"動画のアップロードに失敗しました: {asset}")
+            raise SystemExit(f"アップロードに失敗しました（{name}）: {asset}")
         time.sleep(wait)
         wait = min(wait * 2, 60)
         res = gql(
@@ -110,7 +123,7 @@ def upload_video(org_id, video_url, name):
         )
         edges = res["assets"]["edges"]
         st = edges[0]["node"].get("status") if edges else "processing"
-    raise SystemExit("動画の準備がタイムアウトしました")
+    raise SystemExit(f"準備がタイムアウトしました（{name}）")
 
 
 CREATE = """
@@ -132,32 +145,38 @@ def main():
         if os.environ.get("DRY_RUN") == "1":
             _, chan = find_tiktok_channel()
             print(f"接続OK: {chan['name']}（{chan['service']}）")
-        print(f"{today}: TikTok に出すリールはありません。")
+        print(f"{today}: TikTok に出す投稿はありません。")
         return
 
     repo = os.environ["GITHUB_REPOSITORY"]
     sha = os.environ.get("GITHUB_SHA", "main")
-    rel = os.path.join(post_dir, "reel.mp4")
-    video_url = f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(rel)}"
-    caption = spec.get("caption", "")
+    files = media_files(post_dir)
+    urls = [f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(f)}" for f in files]
+    is_video = files[0].endswith(".mp4")
+    caption = spec.get("tiktok_caption") or spec.get("caption", "")
     title = caption.split("\n", 1)[0][:90]
 
-    print(f"TikTok 投稿: {post_dir}")
+    print(f"TikTok 投稿: {post_dir}（{'動画' if is_video else f'写真{len(files)}枚'}）")
     org_id, chan = find_tiktok_channel()
     print(f"Buffer チャンネル: {chan['name']}（{chan['service']}）")
     if os.environ.get("DRY_RUN") == "1":
-        print(video_url)
+        print("\n".join(urls))
         print(caption)
         return
 
-    asset_id = upload_video(org_id, video_url, f"{os.path.basename(post_dir)}.mp4")
+    base = os.path.basename(post_dir)
+    ids = [upload(org_id, u, f"{base}_{os.path.basename(f)}") for u, f in zip(urls, files)]
+    if is_video:
+        assets = [{"video": {"id": ids[0], "metadata": {"thumbnailOffset": 500}}}]
+    else:
+        assets = [{"image": {"id": i}} for i in ids]
     res = gql(CREATE, {"input": {
         "channelId": chan["id"],
         "text": caption,
         "schedulingType": "automatic",
         "mode": "shareNow",
-        "assets": [{"video": {"id": asset_id, "metadata": {"thumbnailOffset": 500}}}],
-        "metadata": {"tiktok": {"title": title, "isAiGenerated": True}},
+        "assets": assets,
+        "metadata": {"tiktok": {"title": title, "isAiGenerated": bool(spec.get("ai_generated", spec.get("type") == "aishu"))}},
     }})["createPost"]
     if res["__typename"] != "PostActionSuccess":
         raise SystemExit(f"TikTok 投稿に失敗しました（{res['__typename']}）: {res.get('message')}")
