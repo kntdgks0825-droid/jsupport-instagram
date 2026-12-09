@@ -29,8 +29,10 @@ FOLDERS = ["posts/reels_queue", "posts/published_reels"]
 
 
 def _post_json(url, payload, extra_headers=None):
+    if not os.environ.get("BUFFER_TOKEN", "").strip().isascii():
+        raise SystemExit("BUFFER_TOKEN に英数字以外が入っています（伏せ字の●をコピーした可能性）。キーを作り直して登録してください。")
     headers = {
-        "Authorization": f"Bearer {os.environ['BUFFER_TOKEN']}",
+        "Authorization": f"Bearer {os.environ['BUFFER_TOKEN'].strip()}",
         "Content-Type": "application/json",
     }
     headers.update(extra_headers or {})
