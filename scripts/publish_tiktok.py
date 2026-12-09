@@ -127,6 +127,9 @@ def main():
     since = os.environ.get("TIKTOK_SINCE", "").strip() or "2026-12-10"
     post_dir, spec = next_reel(today, since)
     if not post_dir:
+        if os.environ.get("DRY_RUN") == "1":
+            _, chan = find_tiktok_channel()
+            print(f"接続OK: {chan['name']}（{chan['service']}）")
         print(f"{today}: TikTok に出すリールはありません。")
         return
 
