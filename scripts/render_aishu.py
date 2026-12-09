@@ -49,9 +49,22 @@ def background(name, zoom, cy):
     return Image.blend(im, Image.effect_noise((W, H), 18).convert("RGB"), 0.05)
 
 
+# TikTok・Instagramは右端に♡💬などのボタン、下にキャプションが重なる。
+# 文字は左寄せの安全枠（幅 SAFE_W、中心 SAFE_CX）に収め、はみ出す行は文字サイズを縮める。
+SAFE_W = 820
+SAFE_CX = 500
+
+
 def overlay_text(im, blocks):
     txt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(txt)
+    fitted = []
+    for t, sz in blocks:
+        widest = max(d.textlength(ln, font=ImageFont.truetype(SERIF, sz, index=0)) for ln in t.split("\n"))
+        if widest > SAFE_W:
+            sz = int(sz * SAFE_W / widest)
+        fitted.append((t, sz))
+    blocks = fitted
     heights = [sz * 1.5 * (t.count("\n") + 1) for t, sz in blocks]
     gap = 70
     y = (H - (sum(heights) + gap * (len(blocks) - 1))) / 2
@@ -59,9 +72,7 @@ def overlay_text(im, blocks):
         f = ImageFont.truetype(SERIF, sz, index=0)
         for i, ln in enumerate(t.split("\n")):
             w = d.textlength(ln, font=f)
-            if w > W - 100:
-                print(f"  注意: 行がはみ出しそうです: {ln}")
-            d.text(((W - w) / 2, y + i * sz * 1.5), ln, font=f, fill=(255, 255, 255, 255))
+            d.text((SAFE_CX - w / 2, y + i * sz * 1.5), ln, font=f, fill=(255, 255, 255, 255))
         y += h + gap
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sh.putalpha(txt.split()[3].filter(ImageFilter.GaussianBlur(12)).point(lambda v: min(255, int(v * 1.8))))
