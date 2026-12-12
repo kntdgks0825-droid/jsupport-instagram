@@ -1,0 +1,40 @@
+name: 投稿の伸びを毎日記録（TikTok・Instagram）
+
+on:
+  schedule:
+    - cron: "17 19 * * *"   # 毎日 4:17（日本時間）。GitHub の都合で遅れることがある
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 数値を集める（読むだけ。投稿や設定は変えない）
+        continue-on-error: true
+        env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 scripts/collect_metrics.py
+
+      - name: 記録を保存する
+        run: |
+          git config user.name "jsupport-bot"
+          git config user.email "jsupport-bot@users.noreply.github.com"
+          git add data/metrics
+          git diff --cached --quiet && exit 0
+          git commit -m "伸びの記録: $(TZ=Asia/Tokyo date +%F)"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 10; done
+          exit 1
