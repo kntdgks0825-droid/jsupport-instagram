@@ -1,11 +1,13 @@
 # Jサポート Instagram＋TikTok 自動投稿
 
-**1つのキューから Instagram と TikTok の両方に出します。**
+**1つのキューから Instagram と TikTok の両方に出します。どちらも、お客さんが自分のペースでスワイプして読めるカルーセル（複数枚の画像）で出します。動画では出しません。**
+
+> 2026-12-12 に方針変更：TikTok でスライド（写真）型は5,000回台、動画で完結する型は100回前後だったため、哀愁リールの動画（reel.mp4）をやめてカルーセルに統一しました。
 
 | 種類 | キュー | 時刻 | Instagram | TikTok（Buffer経由） |
 | --- | --- | --- | --- | --- |
 | カルーセル | `posts/queue` | 毎日21:00 | カルーセル | 写真投稿（`tiktok/*.jpg` 9:16。なければInstagram用の画像） |
-| 哀愁リール | `posts/reels_queue` | 毎日22:30 | リール | 動画 |
+| 哀愁スライド | `posts/reels_queue` | 毎日22:30 | カルーセル（4:5） | 写真投稿（`tiktok/*.jpg` 9:16） |
 
 - TikTok は Instagram より先に出し、成功すると post.json に `"tiktok": {...}` が入る（二重投稿しない）。TikTok が失敗しても Instagram は止まらない。
 - TikTok 用のキャプションは post.json の `"tiktok_caption"`（なければ `"caption"`）。
@@ -48,8 +50,11 @@
 ## 新しい投稿を足すとき
 `posts/queue` に `004_xxx/post.json` を作って `python3 scripts/render.py posts/queue/004_xxx` を実行し、コミットするだけです（デザインは「野帳メモ風」。画像作成には playwright と Chrome が必要。表紙の決めの一文を `==…==` で囲むと蛍光ペンが引かれます。1投稿1か所まで）。
 
-## 哀愁リール（毎日22:30）
-- `posts/reels_queue/<番号_名前>/post.json`（`"type": "aishu"`）を作り、`python3 scripts/render_aishu.py posts/reels_queue/<フォルダ>` で 9:16 の画像9枚と BGM入りの `reel.mp4` ができる。
-- `.github/workflows/reel.yml` が毎日22:30に `reel.mp4` をリールとして投稿し、`posts/published_reels` に移す。
-- 背景は `assets/aishu/*.jpg`（人なし・夜の家）。BGMは `assets/bgm/`（既定は自作の `aishu_piano.m4a`。`scripts/make_bgm.py` で作成）。商用利用OKの曲に差し替えるときはファイルを置いて post.json の `"bgm"` に名前を書く。
+## 哀愁スライド（毎日22:30）
+- `posts/reels_queue/<番号_名前>/post.json`（`"type": "aishu"`）を作り、`python3 scripts/render_aishu.py posts/reels_queue/<フォルダ>` を実行すると、Instagram 用の 4:5 画像（`01.jpg …`）と TikTok 用の 9:16 画像（`tiktok/01.jpg …`）ができる。動画は作らない。
+- Instagram API のカルーセルは 4:5〜1.91:1 の画像しか受け付けないので、Instagram には 4:5 を出す。TikTok は 9:16 の写真投稿。
+- `.github/workflows/reel.yml` が毎日22:30に1本ずつ出し、`posts/published_reels` に移す。
+- 古い形式（`reel.mp4` が入ったフォルダ）は Instagram 側で止まるので、`render_aishu.py` で作り直す。
+- 背景は `assets/aishu/*.jpg`（人なし・夜の家）。
+- BGM は付かない（Buffer の API に、TikTok の写真投稿へ音を付ける設定がないため）。`assets/bgm/` と `scripts/make_bgm.py` は今は使っていない。
 - 文言は「本人の話ストック」にある中村さんの話だけで作る。

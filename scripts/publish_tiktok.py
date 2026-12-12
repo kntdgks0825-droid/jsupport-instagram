@@ -1,8 +1,8 @@
 """Instagram と同じキューの投稿を、Buffer 経由で TikTok にも出す。
 
-- 哀愁リール（QUEUE=posts/reels_queue）: reel.mp4 を動画として投稿
-- カルーセル（QUEUE=posts/queue）: 写真投稿（スワイプできる画像）として投稿
+どちらのキューも写真投稿（スワイプで読む複数枚の画像）で出す。動画では出さない。
     tiktok/*.jpg（9:16）があればそれを、なければ Instagram 用の *.jpg を使う（最大10枚）
+    ※ 写真投稿に BGM を付ける設定は Buffer の API にないので、音なしで出る
     キャプションは post.json の "tiktok_caption"、なければ "caption"
 キューと、その投稿済みフォルダから、まだ TikTok に出していないものを1本選んで即時投稿し、
 post.json に "tiktok": {...} を書き込む（次回からスキップ）。
@@ -93,10 +93,7 @@ def next_reel(today, since):
 
 
 def media_files(d):
-    """(種類, ファイルの相対パス一覧) を返す。なければ空リスト。"""
-    reel = os.path.join(d, "reel.mp4")
-    if os.path.exists(reel):
-        return [reel]
+    """写真投稿に使う画像の一覧を返す（2枚未満なら空リスト）。動画（reel.mp4）は使わない。"""
     imgs = sorted(glob.glob(os.path.join(d, "tiktok", "*.jpg"))) or sorted(glob.glob(os.path.join(d, "*.jpg")))
     return imgs[:10] if len(imgs) >= 2 else []
 
@@ -152,11 +149,10 @@ def main():
     sha = os.environ.get("GITHUB_SHA", "main")
     files = media_files(post_dir)
     urls = [f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(f)}" for f in files]
-    is_video = files[0].endswith(".mp4")
     caption = spec.get("tiktok_caption") or spec.get("caption", "")
     title = caption.split("\n", 1)[0][:90]
 
-    print(f"TikTok 投稿: {post_dir}（{'動画' if is_video else f'写真{len(files)}枚'}）")
+    print(f"TikTok 投稿: {post_dir}（写真{len(files)}枚）")
     org_id, chan = find_tiktok_channel()
     print(f"Buffer チャンネル: {chan['name']}（{chan['service']}）")
     if os.environ.get("DRY_RUN") == "1":
@@ -166,10 +162,7 @@ def main():
 
     base = os.path.basename(post_dir)
     ids = [upload(org_id, u, f"{base}_{os.path.basename(f)}") for u, f in zip(urls, files)]
-    if is_video:
-        assets = [{"video": {"id": ids[0], "metadata": {"thumbnailOffset": 500}}}]
-    else:
-        assets = [{"image": {"id": i}} for i in ids]
+    assets = [{"image": {"id": i}} for i in ids]
     res = gql(CREATE, {"input": {
         "channelId": chan["id"],
         "text": caption,

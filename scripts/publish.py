@@ -10,7 +10,8 @@
     IG_API_VERSION      既定 "v24.0"
     DRY_RUN=1           Instagram には送らず、何を投稿するかだけ表示
     QUEUE               既定 posts/queue（哀愁リールは posts/reels_queue）
-投稿フォルダに reel.mp4 があればリール（動画）として投稿する。
+投稿はすべてカルーセル（スワイプで読む複数枚の画像）で出す。動画（リール）では出さない。
+画像は投稿フォルダ直下の *.jpg（4:5。tiktok/ の 9:16 は使わない）。
 """
 import datetime as dt
 import glob
@@ -84,10 +85,14 @@ def main():
         print(f"{today} に投稿できるものはありません。")
         return
 
-    reel = os.path.join(post_dir, "reel.mp4")
-    images = [reel] if os.path.exists(reel) else sorted(glob.glob(os.path.join(post_dir, "*.jpg")))
+    if os.path.exists(os.path.join(post_dir, "reel.mp4")):
+        raise SystemExit(
+            f"{post_dir} は古い動画形式です。Instagram APIのカルーセルは 9:16 の画像を受け付けないため、"
+            f"`python3 scripts/render_aishu.py {post_dir}` で作り直してください（4:5 の画像と tiktok/ の 9:16 ができます）。"
+        )
+    images = sorted(glob.glob(os.path.join(post_dir, "*.jpg")))[:10]
     if not images:
-        raise SystemExit(f"画像がありません: {post_dir}（render.py を実行してください）")
+        raise SystemExit(f"画像がありません: {post_dir}（render.py / render_aishu.py を実行してください）")
     repo = os.environ["GITHUB_REPOSITORY"]
     branch = os.environ.get("GITHUB_REF_NAME", "main")
     urls = [f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(p)}" for p in images]
@@ -106,17 +111,7 @@ def main():
     me = api("GET", ig_id, {"fields": "username"})
     print(f"アカウント: @{me.get('username')}")
 
-    if os.path.exists(reel):
-        c = api("POST", f"{ig_id}/media", {
-            "media_type": "REELS",
-            "video_url": urls[0],
-            "caption": caption,
-            "share_to_feed": "true",
-            "thumb_offset": "500",
-        })
-        creation = c["id"]
-        wait_ready(creation, "リール動画", tries=60)
-    elif len(urls) == 1:
+    if len(urls) == 1:
         c = api("POST", f"{ig_id}/media", {"image_url": urls[0], "caption": caption})
         creation = c["id"]
     else:
@@ -140,7 +135,8 @@ def main():
     spec["media_id"] = media_id
     with open(os.path.join(post_dir, "post.json"), "w", encoding="utf-8") as fp:
         json.dump(spec, fp, ensure_ascii=False, indent=2)
-    done_dir = "posts/published_reels" if os.path.exists(reel) else "posts/published"
+    queue = os.environ.get("QUEUE", "posts/queue").rstrip("/")
+    done_dir = "posts/published_reels" if queue == "posts/reels_queue" else "posts/published"
     os.makedirs(done_dir, exist_ok=True)
     shutil.move(post_dir, os.path.join(done_dir, os.path.basename(post_dir)))
 
