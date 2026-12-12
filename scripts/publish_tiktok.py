@@ -14,6 +14,10 @@ post.json に "tiktok": {...} を書き込む（次回からスキップ）。
 任意:
     BUFFER_CHANNEL_ID   TikTok チャンネルのID（未設定なら Buffer から TikTok を自動で探す）
     TIKTOK_SINCE        この日付以降の publish_on のリールだけ対象（既定 2026-12-10）
+    TIKTOK_SLOT         TikTok に出す時刻（日本時間 HH:MM）。既定はカルーセル 21:00、哀愁 22:30
+                        GitHub の定期実行は大きく遅れる（夜の予定が翌日の昼すぎに動く日がある）ので、
+                        実行がいつでも、Buffer の予約（customScheduled）でこの時刻ちょうどに出す。
+                        その日の時刻を過ぎていたら、すぐに出す。
     DRY_RUN=1           Buffer には送らず、何を投稿するかと接続確認だけ
 """
 import datetime as dt
@@ -123,6 +127,26 @@ def upload(org_id, file_url, name):
     raise SystemExit(f"準備がタイムアウトしました（{name}）")
 
 
+def slot_due(spec, now):
+    """Buffer に予約する時刻（UTC の ISO 文字列）。過ぎていれば None（すぐ出す）。"""
+    default = "22:30" if QUEUE == "posts/reels_queue" else "21:00"
+    hh, mm = (os.environ.get("TIKTOK_SLOT", "").strip() or default).split(":")
+    day = max(spec.get("publish_on", "0000-00-00"), now.strftime("%Y-%m-%d"))
+    due = dt.datetime.strptime(day, "%Y-%m-%d").replace(hour=int(hh), minute=int(mm), tzinfo=JST)
+    if due <= now + dt.timedelta(minutes=10):
+        return None
+    return due.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def tiktok_title(spec, caption):
+    """写真投稿のタイトル。tiktok_title があればそれ、なければ表紙の一言（記号や改行を除く）。"""
+    if spec.get("tiktok_title"):
+        return spec["tiktok_title"][:90]
+    first = (spec.get("slides") or [{}])[0]
+    cover = (first.get("text") or first.get("main") or "").replace("==", "").replace("~~", "").replace("\n", "")
+    return (cover or caption.split("\n", 1)[0])[:90]
+
+
 CREATE = """
 mutation($input: CreatePostInput!) {
   createPost(input: $input) {
@@ -150,9 +174,10 @@ def main():
     files = media_files(post_dir)
     urls = [f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(f)}" for f in files]
     caption = spec.get("tiktok_caption") or spec.get("caption", "")
-    title = caption.split("\n", 1)[0][:90]
+    title = tiktok_title(spec, caption)
+    due = slot_due(spec, dt.datetime.now(JST))
 
-    print(f"TikTok 投稿: {post_dir}（写真{len(files)}枚）")
+    print(f"TikTok 投稿: {post_dir}（写真{len(files)}枚）／タイトル: {title}／{'予約 ' + due + '（UTC）' if due else 'すぐ投稿'}")
     org_id, chan = find_tiktok_channel()
     print(f"Buffer チャンネル: {chan['name']}（{chan['service']}）")
     if os.environ.get("DRY_RUN") == "1":
@@ -167,7 +192,7 @@ def main():
         "channelId": chan["id"],
         "text": caption,
         "schedulingType": "automatic",
-        "mode": "shareNow",
+        **({"mode": "customScheduled", "dueAt": due} if due else {"mode": "shareNow"}),
         "assets": assets,
         "metadata": {"tiktok": {"title": title, "isAiGenerated": bool(spec.get("ai_generated", spec.get("type") == "aishu"))}},
     }})["createPost"]
@@ -178,6 +203,8 @@ def main():
         "buffer_post_id": res["post"]["id"],
         "sent_at": dt.datetime.now(JST).isoformat(timespec="seconds"),
     }
+    if due:
+        spec["tiktok"]["scheduled_for"] = due
     with open(os.path.join(post_dir, "post.json"), "w", encoding="utf-8") as fp:
         json.dump(spec, fp, ensure_ascii=False, indent=2)
     print(f"Buffer に渡しました: post_id={res['post']['id']}")

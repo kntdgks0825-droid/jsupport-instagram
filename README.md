@@ -9,7 +9,10 @@
 | カルーセル | `posts/queue` | 毎日21:00 | カルーセル | 写真投稿（`tiktok/*.jpg` 9:16。なければInstagram用の画像） |
 | 哀愁スライド | `posts/reels_queue` | 毎日22:30 | カルーセル（4:5） | 写真投稿（`tiktok/*.jpg` 9:16） |
 
-- TikTok は Instagram より先に出し、成功すると post.json に `"tiktok": {...}` が入る（二重投稿しない）。TikTok が失敗しても Instagram は止まらない。
+- TikTok は Buffer の予約で、表の時刻（日本時間 21:00／22:30）ちょうどに出す。GitHub の定期実行は大きく遅れる日がある（夜の予定が翌日の昼すぎに動くこともある）ため、実行された時点で Buffer に予約を入れておく形にしている。その日の時刻を過ぎていたら、すぐに出す。時刻は Variables の `TIKTOK_SLOT`（例 `21:00`）でも変えられる。
+- Buffer に渡すと post.json に `"tiktok": {...}` が入る（二重投稿しない）。予約済みの投稿を止めたいときは、`hold` だけでなく Buffer の予約も消す。TikTok が失敗しても Instagram は止まらない。
+- TikTok 写真投稿のタイトルは post.json の `"tiktok_title"`、なければ表紙の一言。
+- Instagram は Graph API に予約の仕組みがないので、ワークフローが動いた時刻に出る（遅れるとその分遅れる）。
 - TikTok 用のキャプションは post.json の `"tiktok_caption"`（なければ `"caption"`）。
 - 必要な Secrets：`IG_TOKEN`、`BUFFER_TOKEN`（Buffer の API キー。期限があるので切れたら作り直す）。
 - 任意の Variables：`TIKTOK_SINCE`（この日付以降の publish_on だけ TikTok に出す。既定 2026-12-10）。
