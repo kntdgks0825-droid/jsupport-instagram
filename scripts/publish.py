@@ -31,7 +31,38 @@ BASE = HOST + (f"/{VER}" if VER else "")
 IG_USER_ID = os.environ.get("IG_USER_ID", "17841480913144925")
 
 
-def api(method, path, params):
+TRANSIENT_HTTP = (500, 502, 503, 504)
+
+
+def _is_transient(code, body):
+    """Metaの一時的なエラー（code 1/2 や is_transient）かどうか。"""
+    if code not in TRANSIENT_HTTP:
+        return False
+    try:
+        err = json.loads(body).get("error", {})
+    except ValueError:
+        return True
+    return bool(err.get("is_transient")) or err.get("code") in (1, 2, None)
+
+
+def api(method, path, params, retries=3):
+    """Graph API を呼ぶ。一時的なエラー（500 など）は30秒・60秒…と間を空けて、合わせて retries 回まで試す。
+    公開（media_publish）は二重投稿を防ぐため retries=1 で呼ぶこと。"""
+    for n in range(1, retries + 1):
+        try:
+            return _api_once(method, path, params)
+        except _Transient as e:
+            if n == retries:
+                raise SystemExit(str(e))
+            print(f"一時的なエラーのため {30 * n} 秒後にやり直します（{n}/{retries}）: {e}")
+            time.sleep(30 * n)
+
+
+class _Transient(Exception):
+    pass
+
+
+def _api_once(method, path, params):
     token = os.environ["IG_TOKEN"]
     params = dict(params, access_token=token)
     url = f"{BASE}/{path.lstrip('/')}"
@@ -46,7 +77,12 @@ def api(method, path, params):
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        raise SystemExit(f"Instagram API エラー {e.code} ({path}): {body}")
+        msg = f"Instagram API エラー {e.code} ({path}): {body}"
+        if _is_transient(e.code, body):
+            raise _Transient(msg)
+        raise SystemExit(msg)
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise _Transient(f"Instagram API につながりません ({path}): {e}")
 
 
 def wait_ready(container_id, label, tries=30):
@@ -127,7 +163,7 @@ def main():
         })
         creation = c["id"]
     wait_ready(creation, "投稿")
-    pub = api("POST", f"{ig_id}/media_publish", {"creation_id": creation})
+    pub = api("POST", f"{ig_id}/media_publish", {"creation_id": creation}, retries=1)
     media_id = pub["id"]
     print(f"公開しました: media_id={media_id}")
 
