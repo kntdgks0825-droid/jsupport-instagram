@@ -1,4 +1,4 @@
-# 投稿の伸び（2026-12-13 時点・自動集計）
+# 投稿の伸び（2026-12-14 時点・自動集計）
 
 TikTokはBuffer経由の投稿だけ、Instagramは自動投稿だけ。手動投稿は入らない。0や空は「まだ取れていない」こともある。
 
@@ -6,7 +6,7 @@ TikTokはBuffer経由の投稿だけ、Instagramは自動投稿だけ。手動�
 |---|---|---|---|---|---|---|---|
 | 2026-12-10 | 哀愁 | 自衛官だったころ、安心して眠れた日はなかった。 | 157 | 2 |  |  |  |
 | 2026-12-11 | 哀愁 | 早く辞める人は、2タイプいる。 | 90 | 1 |  |  |  |
-| 2026-12-11 | 通常 | 辞める？続ける？迷っている自分を責めなくていい | 87 | 0 |  |  |  |
+| 2026-12-11 | 通常 | 辞める？続ける？迷っている自分を責めなくていい | 88 | 0 |  |  |  |
 | 2026-11-29 | 通常 | 自衛隊を「辞めたい」と言えない理由あるある |  |  |  |  |  |
 | 2026-11-30 | 通常 | 退職を切り出すと、だいたいこう言われる |  |  |  |  |  |
 | 2026-12-01 | 通常 | 元自衛官の自分が「辞めたい」と思ったときの話 |  |  |  |  |  |
@@ -30,23 +30,23 @@ TikTokはBuffer経由の投稿だけ、Instagramは自動投稿だけ。手動�
 
 ## 取れなかったもの
 
-- Instagram 001_ienai-riyuu: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Alzk5HGCJDohQ-OmFoR4bAb"}}
-- Instagram 002_hikitome: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A6WIAAxZCzb0XbaX7ZI-5X1"}}
-- Instagram 003_jibun-no-hanashi: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"At64Vm5ok72CRYEzz590V7H"}}
-- Instagram 004_mazu-yaru-3tsu: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AoeRHT1o7E2hWQTDWPCLBg3"}}
-- Instagram 005_keiken-ha-tsukaeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A8yR-mBXaLFXVII5Rt4PsSk"}}
-- Instagram 006_okane-no-koto: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AVbu4ceixSUz4xXjpDv2Cki"}}
-- Instagram 007_kazoku-ni-tsutaeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AqSScQgH1Bl21DmardGpmGA"}}
-- Instagram 008_tenshokusaki: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Adw8n6WEWvgNNTSaavuyk7H"}}
-- Instagram 009_yattehaikenai: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AMYpEFDJF3Jh84yNgRzNAea"}}
-- Instagram 010_muryou-soudan: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AF9LOpRQkGuW0iB5Oh5cuIW"}}
-- Instagram 011_mayou-jibun: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Ax34ZMsLQgNw82QewBJyqSs"}}
-- Instagram 001_gaman-sasete-kita: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AUraIW2AnOxa2e3vIsJlRtv"}}
-- Instagram 002_kaerimichi-denwa: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ArGu9HG79l3S2dv2c_ySNLZ"}}
-- Instagram 003_egao: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ATif-eiKVy8mwm9cp3gSxTd"}}
-- Instagram 004_urikire: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A3qq-sp7-HDvNcd_8xf3plK"}}
-- Instagram 005_ikiteikeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AkabCmxMlGHRQJz0XI5k3Tb"}}
-- Instagram 006_tayore: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AMuhYw-DOOZiuLoxajwO2U6"}}
-- Instagram 007_yaruki: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AdiYxZGDrbbg7EElWar7sFF"}}
-- Instagram 008_uso: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AuB7AG_QLvOxwdZUESeXwh7"}}
-- Instagram 009_maku: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AfA4GeDqeiMHOruv-3otujb"}}
+- Instagram 001_ienai-riyuu: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AmXqOkLXpw7FxNlkTif_nV6"}}
+- Instagram 002_hikitome: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AoFp1mHgH18iT-AWTaOnMxJ"}}
+- Instagram 003_jibun-no-hanashi: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A6hUzV-svlnkD0sGOFbQ3XO"}}
+- Instagram 004_mazu-yaru-3tsu: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A6_kuAGJUdl5PJq-SGVf6j7"}}
+- Instagram 005_keiken-ha-tsukaeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A0uom1JpDmANLY30V1wrKq6"}}
+- Instagram 006_okane-no-koto: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Aom2qMCtQhvzwR2qzuDn6x9"}}
+- Instagram 007_kazoku-ni-tsutaeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ADlSv-BN9KtLosN7dHqKUtB"}}
+- Instagram 008_tenshokusaki: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AOkbDXERWpP36d78Fd9fsun"}}
+- Instagram 009_yattehaikenai: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AdXby718SVs-kWvRh6c9kOU"}}
+- Instagram 010_muryou-soudan: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AHmB0UbJ2-X0pPeZBVMRuLi"}}
+- Instagram 011_mayou-jibun: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ASAfj1ndaauyZTRwEGu05vH"}}
+- Instagram 001_gaman-sasete-kita: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AeQk7G0JZEJ0w49bZGNGsAr"}}
+- Instagram 002_kaerimichi-denwa: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AYn5odgP4oRyhjN5EODqrDy"}}
+- Instagram 003_egao: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A8eoGvzM-3nusveb06sHm-_"}}
+- Instagram 004_urikire: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A2I8FtjQe2ZYCC7to3Aykup"}}
+- Instagram 005_ikiteikeru: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Az8DG2CPDB1dmDcnHufNV6B"}}
+- Instagram 006_tayore: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AanTMPacxXARnyKvKoP1dvk"}}
+- Instagram 007_yaruki: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AaGluC5qMyKYTNSZkukZTQm"}}
+- Instagram 008_uso: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AzL0XW8B1TE8jSB01kX2CVq"}}
+- Instagram 009_maku: 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A71mZxYseRNrPMKLBnBvHhO"}}
