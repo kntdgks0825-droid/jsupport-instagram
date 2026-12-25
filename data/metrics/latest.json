@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "posts": [
     {
       "folder": "posts/published_reels/018_kikitai",
@@ -13,14 +13,36 @@
           "engagementRate": 0.83,
           "views": 363,
           "shares": 0,
-          "reach": 361,
+          "reach": 363,
           "totalTimeWatched": 30.22,
           "averageTimeWatched": 4.42
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7U_5ldh6OHFCbph9SKHll3\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxdoqZ24W3AhxnP2a4YiHrC\"}}"
+      }
+    },
+    {
+      "folder": "posts/published_reels/024_hannen",
+      "kind": "哀愁",
+      "publish_on": "2026-12-23",
+      "cover": "結婚したのに、半年くらい一緒に住めなかった。",
+      "tiktok": {
+        "values": {
+          "reactions": 1,
+          "comments": 0,
+          "engagementRate": 0.37,
+          "views": 272,
+          "shares": 0,
+          "reach": 80,
+          "totalTimeWatched": 19.7,
+          "averageTimeWatched": 3.96
+        },
+        "updated_at": "2026-12-25T14:27:15.215Z"
+      },
+      "instagram": {
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkvIA8MmkjHMZrDfILBRuZB\"}}"
       }
     },
     {
@@ -39,10 +61,10 @@
           "totalTimeWatched": 12,
           "averageTimeWatched": 2.62
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZXShXiRdY17h6OfPMusotB\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJwnx9I74IoUQAxykOCjLDv\"}}"
       }
     },
     {
@@ -54,39 +76,17 @@
         "values": {
           "reactions": 2,
           "comments": 0,
-          "engagementRate": 0.9,
-          "views": 223,
+          "engagementRate": 0.89,
+          "views": 224,
           "shares": 0,
           "reach": 223,
           "totalTimeWatched": 10.55,
           "averageTimeWatched": 2.46
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Anr_1YV7pBAv5IShXwuDF6Y\"}}"
-      }
-    },
-    {
-      "folder": "posts/published_reels/023_kaerimichi-zenin",
-      "kind": "哀愁",
-      "publish_on": "2026-12-22",
-      "cover": "休みの日の帰り道。電話の相手は、全員だった。",
-      "tiktok": {
-        "values": {
-          "reactions": 2,
-          "comments": 0,
-          "engagementRate": 1.08,
-          "views": 186,
-          "shares": 0,
-          "reach": 69,
-          "totalTimeWatched": 37.62,
-          "averageTimeWatched": 10.08
-        },
-        "updated_at": "2026-12-24T15:25:39.590Z"
-      },
-      "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWI0ODIkgrdpd1oq-rZYLNs\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Axg4o4iQLMeS1ZTNrCDiVuI\"}}"
       }
     },
     {
@@ -99,16 +99,38 @@
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
-          "views": 176,
+          "views": 195,
           "shares": 0,
-          "reach": 0,
-          "totalTimeWatched": 9.97,
-          "averageTimeWatched": 3.08
+          "reach": 114,
+          "totalTimeWatched": 11.93,
+          "averageTimeWatched": 3.32
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A2AhP19fD751UYmPMi8WpcQ\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwBS0rHBSLvyE3eqXbNMi1C\"}}"
+      }
+    },
+    {
+      "folder": "posts/published_reels/023_kaerimichi-zenin",
+      "kind": "哀愁",
+      "publish_on": "2026-12-22",
+      "cover": "休みの日の帰り道。電話の相手は、全員だった。",
+      "tiktok": {
+        "values": {
+          "reactions": 2,
+          "comments": 0,
+          "engagementRate": 1.07,
+          "views": 187,
+          "shares": 0,
+          "reach": 184,
+          "totalTimeWatched": 37.65,
+          "averageTimeWatched": 10.04
+        },
+        "updated_at": "2026-12-25T14:27:15.215Z"
+      },
+      "instagram": {
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQWo7bsTGANlT1Tw2e4oRrG\"}}"
       }
     },
     {
@@ -127,10 +149,10 @@
           "totalTimeWatched": 9.32,
           "averageTimeWatched": 2.71
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.216Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9_ko5geLiRHjus57tOCuFs\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeoFYUujVl8bJXvjsqPjsG_\"}}"
       }
     },
     {
@@ -145,14 +167,14 @@
           "engagementRate": 0,
           "views": 158,
           "shares": 0,
-          "reach": 157,
+          "reach": 158,
           "totalTimeWatched": 6.9,
           "averageTimeWatched": 2.47
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATjG380-avJh6403xsOKh1Q\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A5WYMGLLmVj6n9Dj-xSug-0\"}}"
       }
     },
     {
@@ -165,16 +187,16 @@
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
-          "views": 136,
+          "views": 137,
           "shares": 0,
-          "reach": 134,
-          "totalTimeWatched": 8.02,
-          "averageTimeWatched": 2.97
+          "reach": 136,
+          "totalTimeWatched": 6.67,
+          "averageTimeWatched": 2.44
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANWXMcP-1BteLuYb0A4oEun\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AqdQkm0VnHZhQdDzkHPFwQv\"}}"
       }
     },
     {
@@ -190,13 +212,13 @@
           "views": 109,
           "shares": 0,
           "reach": 109,
-          "totalTimeWatched": 4.25,
-          "averageTimeWatched": 1.95
+          "totalTimeWatched": 3.52,
+          "averageTimeWatched": 1.59
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWcTQ27a4X2GtqzoIsDJL9E\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWv-w_uQ88ECdwbo9ksbM5t\"}}"
       }
     },
     {
@@ -215,10 +237,10 @@
           "totalTimeWatched": 4.72,
           "averageTimeWatched": 2.21
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQxQj_El-cgrZdPA6ItAvLx\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzNHsi_cD9BcLqkdE--934N\"}}"
       }
     },
     {
@@ -237,10 +259,10 @@
           "totalTimeWatched": 4.97,
           "averageTimeWatched": 2.08
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVZa5VvDURYf8rtBHNbZoJ6\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-okFS7ldVUqxTk7dLGWEMp\"}}"
       }
     },
     {
@@ -253,16 +275,16 @@
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
-          "views": 91,
+          "views": 92,
           "shares": 0,
           "reach": 91,
           "totalTimeWatched": 22.18,
           "averageTimeWatched": 10.82
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.216Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQyExnGOXmREqxvsltqyTZt\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ar9ux5FsmrlRVIEXrk2-dN_\"}}"
       }
     },
     {
@@ -281,10 +303,10 @@
           "totalTimeWatched": 38.42,
           "averageTimeWatched": 21.15
         },
-        "updated_at": "2026-12-24T15:25:39.590Z"
+        "updated_at": "2026-12-25T14:27:15.216Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABXlb4kVuEnKOH1fwHHsJLT\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASKBy75ppOjK3vEH2GJ2C1k\"}}"
       }
     },
     {
@@ -293,7 +315,7 @@
       "publish_on": "2026-11-29",
       "cover": "自衛隊を「辞めたい」と言えない理由あるある",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWWxDAbWpLqTYm4SYsIg5kF\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwEy8OafHMS7UrpXmMr4-0G\"}}"
       }
     },
     {
@@ -302,7 +324,7 @@
       "publish_on": "2026-11-30",
       "cover": "退職を切り出すと、だいたいこう言われる",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AyPAT9ZygCdmm3X0RivsDHN\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aon2u2Qzv1M_KRxZvGmSVat\"}}"
       }
     },
     {
@@ -311,7 +333,7 @@
       "publish_on": "2026-12-01",
       "cover": "元自衛官の自分が「辞めたい」と思ったときの話",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Awg2iObaHc7GzHpxb6Oxrh9\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAGlGobpLzOrgMBliRYFMpN\"}}"
       }
     },
     {
@@ -320,7 +342,7 @@
       "publish_on": "2026-12-02",
       "cover": "辞めたいと思ったら、まずやる3つ",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AyvWPlthOFUZWBc8N5x0np6\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXO96yVLFBfH84FfasgST6l\"}}"
       }
     },
     {
@@ -329,7 +351,7 @@
       "publish_on": "2026-12-03",
       "cover": "「自衛隊しか知らない自分に、何ができる？」",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A2X9rub4ANZb_knBxCGBvaH\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0kgtfCmimaJUu6fx29ltJf\"}}"
       }
     },
     {
@@ -338,7 +360,7 @@
       "publish_on": "2026-12-04",
       "cover": "辞める前にお金のこと、確認できてる？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVH08VtMY_WQOpM1wLUwIM4\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzEVUUoXqh6fBx3bVbTv3P8\"}}"
       }
     },
     {
@@ -347,7 +369,7 @@
       "publish_on": "2026-12-05",
       "cover": "辞めたいって、家族にどう言う？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGDz7EoVSn05HPjGwRkpozZ\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AG3N0JLsp0v3YavvJWA8fuv\"}}"
       }
     },
     {
@@ -356,7 +378,7 @@
       "publish_on": "2026-12-06",
       "cover": "元自衛官の転職先、どんな道がある？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AvkpgxfpG6cCeO1UeRwwtXv\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AO1iA0ONNTk9jqzPa3dDweI\"}}"
       }
     },
     {
@@ -365,7 +387,7 @@
       "publish_on": "2026-12-07",
       "cover": "辞める前にやってはいけない4つのこと",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Asri3bIPcbmcN4Ib37vOh7c\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVgALkw84wYyPmk7w5CMjKW\"}}"
       }
     },
     {
@@ -374,7 +396,7 @@
       "publish_on": "2026-12-08",
       "cover": "無料相談って、何を話すの？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Acw__gevt35RfDlRCiceroO\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVKhXtS-tsk_jejWJG6ZvNM\"}}"
       }
     },
     {
@@ -393,10 +415,10 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "updated_at": "2026-12-24T18:14:20.317Z"
+        "updated_at": "2026-12-25T14:27:15.215Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AjmKFLr3LFl934PaKC-cM71\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AH4jfm6w44ySI-Q47hZiNLB\"}}"
       }
     },
     {
@@ -405,7 +427,7 @@
       "publish_on": "2026-11-30",
       "cover": "自衛官だった僕が、妻に我慢させてきたこと",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APxGj5MMYyJBgKAevExEWTb\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzdsvIYeAlrh3KUX1OHS8Jp\"}}"
       }
     },
     {
@@ -414,7 +436,7 @@
       "publish_on": "2026-12-01",
       "cover": "休みの日、帰り道にいつもしてたこと",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AW2_AijrlDOx59NZ0gwRfyd\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Avj4pm3msOMVWK690DYB0ee\"}}"
       }
     },
     {
@@ -423,7 +445,7 @@
       "publish_on": "2026-12-02",
       "cover": "国を守るために、大事な人に悲しい顔をさせるのは、おかしいと思う。",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlbesZONWEQGZ0Z5Rcc8CMT\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdHG2ehfaMHpptObiRRTBTW\"}}"
       }
     },
     {
@@ -432,7 +454,7 @@
       "publish_on": "2026-12-03",
       "cover": "愛国心が、「売り切れ」になる。",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAXTEtnO9rXoQPOVlVyFs5Q\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AA303HdcSzDQWES-qfxGiFi\"}}"
       }
     },
     {
@@ -441,7 +463,7 @@
       "publish_on": "2026-12-04",
       "cover": "外の世界で、自衛隊なしで生きていけるんですか？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Az0HX5NOjNnnwCEI7nqN5Zx\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgLY8h55d4-zhixIwQHjzTo\"}}"
       }
     },
     {
@@ -450,7 +472,7 @@
       "publish_on": "2026-12-05",
       "cover": "辞めたかった、あのころの僕へ。",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AtVB0J0_LOUfkdGDsaQIc0t\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgX5iXQm9v8ygB-SnuF79Ju\"}}"
       }
     },
     {
@@ -459,7 +481,7 @@
       "publish_on": "2026-12-06",
       "cover": "最近、急にやる気が出てきた？",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_lowELiIfyGTHtnPvhxuhA\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-rv9tqS9Goo5cvAGZsbB3_\"}}"
       }
     },
     {
@@ -468,7 +490,7 @@
       "publish_on": "2026-12-07",
       "cover": "「自衛隊で生きていけないやつは、外でも生きていけない」",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJttyIUGcg03H2f5x_XN6J_\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-O2SqpTIayPjiamMoa1LQZ\"}}"
       }
     },
     {
@@ -477,7 +499,7 @@
       "publish_on": "2026-12-08",
       "cover": "自衛隊にいたころ、外で一番まぶしく見えたもの",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AKWRrXJglmPQ8nytHS_BB-9\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0l-4DhXhpTa-rblcV_I6bS\"}}"
       }
     },
     {
@@ -486,7 +508,7 @@
       "publish_on": "2026-12-09",
       "cover": "毎日、妻に会える。それが、辞めて一番うれしかった。",
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ak4Q4gOeZtc5Fq2TU7eNs_F\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AY-x_m2_ETDCg67wSXjfB_J\"}}"
       }
     },
     {
@@ -508,7 +530,7 @@
         "updated_at": "2026-12-18T18:15:37.130Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJCJC_PxUcLc6r67uC1NA-y\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AoZr4heo1ZzkfIEqQlFhDfF\"}}"
       }
     },
     {
@@ -530,7 +552,7 @@
         "updated_at": "2026-12-19T17:45:56.178Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArQrlqJghFFSp05nqAND4BV\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9ZpYapVceYKgmbCt5XN63Z\"}}"
       }
     },
     {
@@ -552,7 +574,7 @@
         "updated_at": "2026-12-20T17:52:35.121Z"
       },
       "instagram": {
-        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgqQVbA27wGj8Zy1F14bwib\"}}"
+        "error": "400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkEK7JT_dAmLsThodsipUby\"}}"
       }
     }
   ]
